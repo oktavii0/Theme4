@@ -1,0 +1,96 @@
+-- =============================================================
+-- Тема 4. База данных "Учёт успеваемости" (MySQL-версия)
+-- =============================================================
+(бобёр не дал добра на выгрузку и зависал намертво)
+
+-- 1. Создание БД (если нет)
+CREATE DATABASE IF NOT EXISTS StudentsDb
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE StudentsDb;
+
+-- 2. Удаление старых таблиц (в правильном порядке из-за внешних ключей)
+DROP TABLE IF EXISTS Grades;
+DROP TABLE IF EXISTS Students;
+DROP TABLE IF EXISTS Subjects;
+DROP TABLE IF EXISTS StudentGroups;
+DROP TABLE IF EXISTS Users;
+
+-- 3. Создание таблиц
+CREATE TABLE Users (
+    Id          INT AUTO_INCREMENT PRIMARY KEY,
+    Login       VARCHAR(50)  NOT NULL UNIQUE,
+    Password    VARCHAR(100) NOT NULL,
+    FullName    VARCHAR(100) NOT NULL,
+    Role        VARCHAR(20)  NOT NULL,
+    CONSTRAINT chk_users_role CHECK (Role IN ('Администратор', 'Преподаватель'))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE StudentGroups (
+    Id          INT AUTO_INCREMENT PRIMARY KEY,
+    Name        VARCHAR(20) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE Students (
+    Id          INT AUTO_INCREMENT PRIMARY KEY,
+    GroupId     INT NOT NULL,
+    LastName    VARCHAR(50) NOT NULL,
+    FirstName   VARCHAR(50) NOT NULL,
+    BirthDate   DATE NOT NULL,
+    CONSTRAINT fk_students_group FOREIGN KEY (GroupId) REFERENCES StudentGroups(Id),
+    CONSTRAINT chk_students_birth CHECK (BirthDate > '1990-01-01')
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE Subjects (
+    Id          INT AUTO_INCREMENT PRIMARY KEY,
+    Name        VARCHAR(100) NOT NULL UNIQUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE Grades (
+    Id          INT AUTO_INCREMENT PRIMARY KEY,
+    StudentId   INT NOT NULL,
+    SubjectId   INT NOT NULL,
+    GradeValue  INT NOT NULL,
+    GradeDate   DATE NOT NULL DEFAULT (CURRENT_DATE),
+    CONSTRAINT fk_grades_student FOREIGN KEY (StudentId) REFERENCES Students(Id) ON DELETE CASCADE,
+    CONSTRAINT fk_grades_subject FOREIGN KEY (SubjectId) REFERENCES Subjects(Id),
+    CONSTRAINT chk_grades_value CHECK (GradeValue BETWEEN 2 AND 5),
+    CONSTRAINT uq_student_subject UNIQUE (StudentId, SubjectId)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 4. Тестовые данные (ИЗМЕНЕНЫ)
+INSERT INTO Users (Login, Password, FullName, Role) VALUES
+    ('sysadmin', 'pass1234', 'Ковалёв Артём Игоревич', 'Администратор'),
+    ('professor', 'teach456', 'Сидорова Елена Петровна', 'Преподаватель');
+
+INSERT INTO StudentGroups (Name) VALUES ('П-21'), ('П-22');
+
+INSERT INTO Students (GroupId, LastName, FirstName, BirthDate) VALUES
+    (1, 'Петров',   'Алексей', '2006-02-18'),
+    (1, 'Фёдорова', 'Дарья',   '2006-09-05'),
+    (2, 'Морозов',  'Артём',   '2005-12-30'),
+    (2, 'Никитина', 'Ольга',   '2006-04-22');
+
+INSERT INTO Subjects (Name) VALUES
+    ('Веб-разработка'), ('Алгоритмы и структуры данных'), ('Операционные системы');
+
+INSERT INTO Grades (StudentId, SubjectId, GradeValue, GradeDate) VALUES
+    (1, 1, 4, '2026-11-05'), (1, 2, 5, '2026-11-07'), (2, 1, 5, '2026-11-05'),
+    (3, 3, 4, '2026-11-06'), (4, 2, 3, '2026-11-08');
+
+-- 5. Представление
+CREATE OR REPLACE VIEW vwGradesFull AS
+SELECT g.Id,
+       CONCAT(s.LastName, ' ', s.FirstName) AS Student,
+       gr.Name AS GroupName,
+       sub.Name AS Subject,
+       g.GradeValue,
+       g.GradeDate
+FROM Grades g
+JOIN Students s   ON s.Id = g.StudentId
+JOIN StudentGroups gr ON gr.Id = s.GroupId
+JOIN Subjects sub ON sub.Id = g.SubjectId;
+
+-- 6. Проверка
+SELECT 'База данных StudentsDb создана и заполнена (данные обновлены).' AS Message;
