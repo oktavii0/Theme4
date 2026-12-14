@@ -1,0 +1,44 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\\u041E\u043A\u0442\u0430\u0432\u0438\u043E\\Desktop\\\u0422\u0435\u043C\u04304\\src\\GradeApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8D5BB6CC-4628-4A5C-A0B6-8B3456DF85F1}|..\\GradeApp.Core\\GradeApp.Core.csproj|c:\\users\\\u043E\u043A\u0442\u0430\u0432\u0438\u043E\\desktop\\\u0442\u0435\u043C\u04304\\src\\gradeapp.core\\database.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:5:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Database.cs",
+              "DocumentMoniker": "C:\\Users\\\u041E\u043A\u0442\u0430\u0432\u0438\u043E\\Desktop\\\u0422\u0435\u043C\u04304\\src\\GradeApp.Core\\Database.cs",
+              "RelativeDocumentMoniker": "..\\GradeApp.Core\\Database.cs",
+              "ToolTip": "C:\\Users\\\u041E\u043A\u0442\u0430\u0432\u0438\u043E\\Desktop\\\u0422\u0435\u043C\u04304\\src\\GradeApp.Core\\Database.cs",
+              "RelativeToolTip": "..\\GradeApp.Core\\Database.cs",
+              "ViewState": "AgIAAFcAAAAAAAAAAAAcwKEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T04:20:50.127Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

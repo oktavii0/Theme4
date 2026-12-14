@@ -1,0 +1,23 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35707.178 d17.12
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GradeApp", "GradeApp.csproj", "{7D2B10D6-5561-4E67-B75C-E048AE29E184}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GradeApp.Core", "..\GradeApp.Core\GradeApp.Core.csproj", "{8D5BB6CC-4628-4A5C-A0B6-8B3456DF85F1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x86 = Debug|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7D2B10D6-5561-4E67-B75C-E048AE29E184}.Debug|x86.ActiveCfg = Debug|x86
+		{7D2B10D6-5561-4E67-B75C-E048AE29E184}.Debug|x86.Build.0 = Debug|x86
+		{8D5BB6CC-4628-4A5C-A0B6-8B3456DF85F1}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{8D5BB6CC-4628-4A5C-A0B6-8B3456DF85F1}.Debug|x86.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
